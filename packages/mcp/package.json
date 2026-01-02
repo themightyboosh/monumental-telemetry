@@ -1,0 +1,29 @@
+{
+  "name": "@monumental-telemetry/mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server for Claude Code integration with full capabilities",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "monumental-telemetry-mcp": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude-code",
+    "telemetry",
+    "logging",
+    "observability",
+    "debugging"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

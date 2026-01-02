@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  telemetry:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: monumental-telemetry:latest
+    container_name: monumental-telemetry
+    ports:
+      - "${PORT:-8093}:8093"
+    environment:
+      # Server configuration
+      - PORT=${PORT:-8093}
+      - NODE_ENV=${NODE_ENV:-production}
+      - MCP_SECRET=${MCP_SECRET:-dev-secret-change-in-production}
+      - MAX_BUFFER_SIZE=${MAX_BUFFER_SIZE:-10000}
+
+      # Logging configuration
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - ENABLE_FILE_LOGGING=${ENABLE_FILE_LOGGING:-true}
+      - LOG_FILE_DIR=${LOG_FILE_DIR:-/app/logs}
+      - LOG_MAX_SIZE=${LOG_MAX_SIZE:-5242880}
+      - LOG_MAX_FILES=${LOG_MAX_FILES:-5}
+
+      # Google Cloud Logging (optional)
+      - ENABLE_CLOUD_LOGGING=${ENABLE_CLOUD_LOGGING:-false}
+      - GCP_PROJECT_ID=${GCP_PROJECT_ID:-}
+      - GOOGLE_APPLICATION_CREDENTIALS=${GOOGLE_APPLICATION_CREDENTIALS:-}
+
+      # CORS configuration
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
+
+    volumes:
+      # Mount logs directory for persistence
+      - telemetry-logs:/app/logs
+
+      # Mount Google Cloud credentials (if needed)
+      # - ${GOOGLE_APPLICATION_CREDENTIALS}:${GOOGLE_APPLICATION_CREDENTIALS}:ro
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:8093/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"]
+      interval: 30s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
+
+    networks:
+      - telemetry-network
+
+volumes:
+  telemetry-logs:
+    driver: local
+
+networks:
+  telemetry-network:
+    driver: bridge

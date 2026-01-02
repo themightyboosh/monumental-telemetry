@@ -1,0 +1,37 @@
+{
+  "name": "@monumental-telemetry/server",
+  "version": "1.0.0",
+  "description": "Centralized telemetry service with Winston logging and Google Cloud integration",
+  "main": "dist/server.js",
+  "types": "dist/server.d.ts",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "telemetry",
+    "logging",
+    "winston",
+    "google-cloud-logging",
+    "monitoring"
+  ],
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "winston": "^3.17.0",
+    "winston-daily-rotate-file": "^5.0.0",
+    "@google-cloud/logging-winston": "^6.0.0",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/cors": "^2.8.17",
+    "@types/swagger-ui-express": "^4.1.6",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.0"
+  }
+}

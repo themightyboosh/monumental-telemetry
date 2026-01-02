@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "monumental-telemetry": {
+      "type": "stdio",
+      "command": "/Users/danielcrowder/Desktop/Projects/monumental-telemetry/packages/mcp/start-mcp.sh",
+      "args": []
+    }
+  }
+}

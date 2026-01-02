@@ -1,0 +1,45 @@
+{
+  "name": "monumental-telemetry",
+  "version": "1.0.0",
+  "description": "Full-stack telemetry system with centralized logging, MCP integration for Claude Code, and React hooks",
+  "keywords": [
+    "telemetry",
+    "logging",
+    "mcp",
+    "claude-code",
+    "monitoring",
+    "observability",
+    "react-hooks",
+    "winston"
+  ],
+  "author": "Monumental",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/monumental/telemetry"
+  },
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter server dev",
+    "dev:all": "concurrently \"pnpm --filter server dev\" \"pnpm --filter mcp dev\"",
+    "build": "pnpm -r build",
+    "start:server": "pnpm --filter server start",
+    "start:mcp": "pnpm --filter mcp start",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r clean && rm -rf node_modules",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  }
+}

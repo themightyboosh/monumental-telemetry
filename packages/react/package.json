@@ -1,0 +1,29 @@
+{
+  "name": "@monumental-telemetry/react",
+  "version": "1.0.0",
+  "description": "React hook for frontend telemetry with automatic error capture and batched logging",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "react",
+    "telemetry",
+    "logging",
+    "error-tracking",
+    "monitoring",
+    "observability",
+    "hook"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0 || ^19.0.0",
+    "react": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}
