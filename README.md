@@ -48,7 +48,7 @@ This monorepo contains three packages:
 ### 1. Clone and Install
 
 ```bash
-git clone https://github.com/your-org/monumental-telemetry.git
+git clone https://github.com/themightyboosh/monumental-telemetry.git
 cd monumental-telemetry
 pnpm install
 ```
@@ -392,8 +392,8 @@ Contributions welcome! Please open an issue or PR.
 
 ## 📧 Support
 
-- **Issues**: [GitHub Issues](https://github.com/your-org/monumental-telemetry/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/monumental-telemetry/discussions)
+- **Issues**: [GitHub Issues](https://github.com/themightyboosh/monumental-telemetry/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/themightyboosh/monumental-telemetry/discussions)
 - **Email**: support@monumental.ai
 
 ---

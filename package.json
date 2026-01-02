@@ -16,7 +16,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/monumental/telemetry"
+    "url": "https://github.com/themightyboosh/monumental-telemetry"
   },
   "private": true,
   "workspaces": [

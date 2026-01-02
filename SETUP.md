@@ -187,4 +187,4 @@ docker-compose down
 
 ---
 
-**Need help?** Open an issue: https://github.com/your-org/monumental-telemetry/issues
+**Need help?** Open an issue: https://github.com/themightyboosh/monumental-telemetry/issues
